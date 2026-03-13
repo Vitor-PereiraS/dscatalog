@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import java.util.Objects;
 
 @Entity
-@Table(name = "tb-category")
+@Table(name ="tb_category")
 public class Category {
 
     @Id
