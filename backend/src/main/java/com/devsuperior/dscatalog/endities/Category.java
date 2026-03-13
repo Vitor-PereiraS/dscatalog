@@ -1,8 +1,15 @@
 package com.devsuperior.dscatalog.endities;
 
+import jakarta.persistence.*;
+
 import java.util.Objects;
 
+@Entity
+@Table(name = "tb-category")
 public class Category {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
 
@@ -10,7 +17,9 @@ public class Category {
     public Category() {
     }
 
+
     public Category(Long id ,String name) {
+
         this.id = id;
         this.name = name;
 
@@ -31,6 +40,7 @@ public class Category {
     public void setId(Long id) {
         this.id = id;
     }
+
 
     @Override
     public boolean equals(Object o) {
