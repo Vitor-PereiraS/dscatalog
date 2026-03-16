@@ -3,13 +3,14 @@ package com.devsuperior.dscatalog.services;
 import com.devsuperior.dscatalog.dto.CategoryDTO;
 import com.devsuperior.dscatalog.endities.Category;
 import com.devsuperior.dscatalog.repositores.CategoryRepository;
-import com.devsuperior.dscatalog.services.exceptions.EntityNotyFundException;
+
+import com.devsuperior.dscatalog.services.exceptions.ResourceNotyFundException;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -28,7 +29,28 @@ public class CategoryService {
 
     @Transactional(readOnly = true)
     public CategoryDTO findByid(Long id) {
-       Category obj = repository.findById(id).orElseThrow(()-> new EntityNotyFundException("entity not found"));
+       Category obj = repository.findById(id).orElseThrow(()-> new ResourceNotyFundException("entity not found"));
        return new CategoryDTO(obj);
+    }
+
+    @Transactional
+    public CategoryDTO insert(CategoryDTO dto) {
+        Category entity = new Category();
+        entity.setName(dto.getName());
+        entity = repository.save(entity);
+        return new CategoryDTO(entity);
+    }
+
+    @Transactional
+    public CategoryDTO update(Long id, CategoryDTO dto) {
+        try {
+            Category entity = repository.getReferenceById(id);
+            entity.setName(dto.getName());
+            entity = repository.save(entity);
+            return new CategoryDTO(entity);
+        }
+            catch (EntityNotFoundException e) {
+                throw new ResourceNotyFundException("Id not found " + id);
+            }
     }
 }

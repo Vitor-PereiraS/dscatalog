@@ -1,6 +1,6 @@
 package com.devsuperior.dscatalog.resources.exceptions;
 
-import com.devsuperior.dscatalog.services.exceptions.EntityNotyFundException;
+import com.devsuperior.dscatalog.services.exceptions.ResourceNotyFundException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,8 +12,8 @@ import java.time.Instant;
 @ControllerAdvice
 public class ResourceExceptionHandler {
 
-    @ExceptionHandler(EntityNotyFundException.class)
-    public ResponseEntity<StandardError> entityNotFund(EntityNotyFundException e, HttpServletRequest request) {
+    @ExceptionHandler(ResourceNotyFundException.class)
+    public ResponseEntity<StandardError> entityNotFund(ResourceNotyFundException e, HttpServletRequest request) {
         StandardError err = new StandardError();
         err.setTimestamp(Instant.now());
         err.setStatus(HttpStatus.NOT_FOUND.value());
