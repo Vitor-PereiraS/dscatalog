@@ -1,4 +1,4 @@
-package com.devsuperior.dscatalog.repositores;
+package com.devsuperior.dscatalog.repositories;
 
 import com.devsuperior.dscatalog.endities.Category;
 import org.springframework.data.jpa.repository.JpaRepository;
