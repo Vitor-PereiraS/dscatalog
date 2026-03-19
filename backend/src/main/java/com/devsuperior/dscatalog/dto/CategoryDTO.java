@@ -2,7 +2,9 @@ package com.devsuperior.dscatalog.dto;
 
 import com.devsuperior.dscatalog.endities.Category;
 
-public class CategoryDTO {
+import java.io.Serializable;
+
+public class CategoryDTO implements Serializable {
 
     private Long id;
     private String name;
